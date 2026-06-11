@@ -1,0 +1,50 @@
+dataset:
+  name: uci_har
+  path: data/uci_har
+  url: https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip
+  n_subjects: 30
+  lodo_folds: 5  # number of held-out subjects to use as test (for faster demo); set to 30 for full LODO
+
+models:
+  - name: logistic_regression
+    type: logistic_regression
+    params:
+      C: 1.0
+      max_iter: 1000
+      solver: lbfgs
+
+  - name: random_forest
+    type: random_forest
+    params:
+      n_estimators: 100
+      max_depth: 10
+      random_state: 42
+
+  - name: mlp
+    type: mlp
+    params:
+      hidden_sizes: [256, 128]
+      dropout: 0.3
+      learning_rate: 0.001
+      epochs: 30
+      batch_size: 64
+
+  - name: ewc
+    type: ewc
+    params:
+      hidden_sizes: [256, 128]
+      dropout: 0.3
+      learning_rate: 0.001
+      epochs: 30
+      batch_size: 64
+      ewc_lambda: 100.0
+
+evaluation:
+  protocol: lodo
+  random_seed: 42
+  output_dir: outputs
+
+logging:
+  level: INFO
+  api_calls_log: logs/api_calls.jsonl
+  db_path: outputs/experiments.db

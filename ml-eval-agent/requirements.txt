@@ -1,0 +1,12 @@
+anthropic>=0.40.0
+langgraph>=0.2.0
+langchain-core>=0.3.0
+scikit-learn>=1.4.0
+torch>=2.2.0
+pandas>=2.1.0
+numpy>=1.26.0,<2.0
+pyyaml>=6.0.1
+rich>=13.7.0
+requests>=2.31.0
+scipy>=1.12.0
+python-dotenv>=1.0.0
